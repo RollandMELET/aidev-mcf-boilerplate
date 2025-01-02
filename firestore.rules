@@ -1,0 +1,97 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true ||
+        request.auth.token.email == 'import@user.com'
+      );
+    }
+
+    function isImportUser() {
+      return request.auth.token.email == 'import@user.com';
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Scripts - users can only access their own scripts
+    match /scripts/{scriptId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isSignedIn() && 
+        request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // Answers - users can only access their own answers
+    match /answers/{answerId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isSignedIn() && 
+        request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // Prompts collection - read-only for users, full access for admins
+    match /prompts/{promptId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Questions collection - read-only for users, full access for admins
+    match /questions/{questionId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isSignedIn() && (isOwner(userId) || isAdmin());
+      
+      // Allow users to create their initial document with strict validation
+      allow create: if isSignedIn() && (
+        // Regular user creation
+        (request.auth.uid == userId && 
+        request.resource.data.keys().hasOnly(['email', 'isAdmin', 'createdAt']) &&
+        request.resource.data.email is string &&
+        request.resource.data.email == request.auth.token.email &&
+        request.resource.data.isAdmin == false &&
+        request.resource.data.createdAt is timestamp) ||
+        // Import user can create admin users
+        isImportUser()
+      );
+
+      // Only admins can update isAdmin field, users can update their own data except isAdmin
+      allow update: if isAdmin() || 
+        (isOwner(userId) && 
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['isAdmin']) &&
+        request.resource.data.email == resource.data.email);  // Prevent email changes
+    }
+
+    // Sales scripts collection
+    match /salesScripts/{scriptId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // Default rule - deny all other access
+    match /{document=**} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}

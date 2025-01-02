@@ -1,0 +1,26 @@
+{
+  "name": "aidev-myctofriend-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "yarn workspace @aidev-myctofriend/mobile",
+    "admin": "yarn workspace @aidev-myctofriend/admin",
+    "start:mobile": "yarn workspace @aidev-myctofriend/mobile start",
+    "start:mobile:ios": "yarn workspace @aidev-myctofriend/mobile ios",
+    "start:mobile:android": "yarn workspace @aidev-myctofriend/mobile android",
+    "start:admin": "yarn workspace @aidev-myctofriend/admin start",
+    "dev:admin": "yarn workspace @aidev-myctofriend/admin start",
+    "build:admin": "yarn workspace @aidev-myctofriend/admin build",
+    "expo:start": "yarn workspace @aidev-myctofriend/mobile expo start",
+    "expo:start:clear": "yarn workspace @aidev-myctofriend/mobile expo start -c",
+    "expo:ios": "yarn workspace @aidev-myctofriend/mobile expo start --ios",
+    "expo:android": "yarn workspace @aidev-myctofriend/mobile expo start --android",
+    "expo:web": "yarn workspace @aidev-myctofriend/mobile expo start --web",
+    "expo:stop": "pkill -f expo",
+    "cleanall": "rm -rf node_modules && rm -rf yarn.lock && rm -rf packages/*/node_modules && rm -rf packages/*/.next && rm -rf packages/*/.expo && rm -rf packages/*/dist && rm -rf packages/*/.turbo && rm -rf packages/*/.cache && find . -name '.DS_Store' -type f -delete && find . -name '*.log' -type f -delete && find . -name '.env.local' -type f -delete && find . -name '.env.development.local' -type f -delete && find . -name '.env.test.local' -type f -delete && find . -name '.env.production.local' -type f -delete && rm -rf packages/*/build && rm -rf packages/*/.expo-shared && rm -rf packages/*/web-build && rm -rf .expo && rm -rf packages/*/.gradle && rm -rf packages/*/ios/Pods && rm -rf packages/*/ios/build && rm -rf packages/*/android/.gradle && rm -rf packages/*/android/build && rm -rf packages/*/android/app/build && yarn cache clean"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

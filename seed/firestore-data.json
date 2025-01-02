@@ -1,0 +1,101 @@
+{
+  "__collections__": {
+    "prompts": {
+      "default-discovery-call": {
+        "content": "Based on the following questions and answers provided by the sales person, please generate a discovery call outlined script. this script will be used as a template for a video call with a cold lead. {{qa}} Generate a natural, conversational sales script that: 1. Incorporates these answers naturally 2. Maintains a professional tone 3. Follows a clear structure focusing on providing service first 4. Uses persuasive language while staying authentic",
+        "description": "",
+        "isActive": true,
+        "name": "default",
+        "createdAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        },
+        "updatedAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      }
+    },
+    "questions": {
+      "76Y44YbRFkSW7MkLioV2": {
+        "order": 0,
+        "text": "What do you sell?",
+        "type": "text",
+        "createdAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        },
+        "updatedAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      },
+      "BBgv6uCPAk7dqstWcgaY": {
+        "order": 1,
+        "text": "What is your ideal company profile?",
+        "type": "text",
+        "createdAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        },
+        "updatedAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      },
+      "uKuKX2OjiLrMVnWh4OmX": {
+        "order": 2,
+        "text": "Who is your ideal persona you sell to?",
+        "type": "text",
+        "createdAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        },
+        "updatedAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      },
+      "50VaN9J35VjFFbvXvSAF": {
+        "order": 3,
+        "text": "What is your sales process?",
+        "type": "text",
+        "createdAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        },
+        "updatedAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      },
+      "EZ3hdQvzu6BuUkSzz7zg": {
+        "order": 4,
+        "text": "What sales methodology do you follow, if any? (e.g., Meddpicc)",
+        "type": "text",
+        "createdAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        },
+        "updatedAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      }
+    },
+    "salesScripts": {
+      "example-script": {
+        "title": "Example Sales Script",
+        "content": "This is an example sales script.\n\nIt demonstrates the basic structure of a sales script in the system.",
+        "createdAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        },
+        "updatedAt": {
+          "__type__": "timestamp",
+          "value": "2024-01-01T00:00:00Z"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+        "type": "service_account",
+        "project_id": "null",
+        "private_key_id": "BECC1F07-24E9-4D68-AB86-4A4460C343BE",
+        "private_key": "null",
+        "client_email": "firebase-adminsdk-EDB2E31E@null.iam.gserviceaccount.com",
+        "client_id": "3B5B5B0D-8B39-458A-AABF-5083E2CF8264",
+        "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+        "token_uri": "https://oauth2.googleapis.com/token",
+        "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+        "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-4ECA96D1%40null.iam.gserviceaccount.com",
+        "universe_domain": "googleapis.com"
+    }

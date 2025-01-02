@@ -1,0 +1,158 @@
+# Load environment variables
+{{$dotenv ../.env}}
+
+# Firebase Configuration
+@baseUrl = https://identitytoolkit.googleapis.com/v1
+@apiKey = {{$dotenv APP_FIREBASE_API_KEY}}
+@projectId = {{$dotenv APP_FIREBASE_PROJECT_ID}}
+@functionUrl = https://us-central1-{{projectId}}.cloudfunctions.net
+@refreshToken = YOUR_REFRESH_TOKEN
+
+### Sign Up New User
+POST {{baseUrl}}/accounts:signUp?key={{apiKey}}
+Content-Type: application/json
+
+{
+    "email": "admin@example.com",
+    "password": "password",
+    "returnSecureToken": true
+}
+
+### Sign In User (Get a fresh token)
+# @name signIn
+POST {{baseUrl}}/accounts:signInWithPassword?key={{apiKey}}
+Content-Type: application/json
+
+{
+    "email": "amaury@myctofriend.co",
+    "password": "amaury",
+    "returnSecureToken": true
+}
+
+### Test that we got the token
+GET https://httpbin.org/headers
+Authorization: Bearer {{signIn.response.body.idToken}}
+
+### Extract token from sign-in response
+@idToken = {{idToken}}
+
+### Generate Sales Script (Cloud Function V2)
+# @name generateScript
+POST {{functionUrl}}/generateSalesScriptV2
+Content-Type: application/json
+Authorization: Bearer {{idToken}}
+X-Firebase-AppCheck: true
+
+{
+    "data": {
+        "scriptId": "6caLPbspZ5g8u5l29GMc",
+    }
+}
+
+### Test Generate Script V2
+POST {{functionUrl}}/generateSalesScriptV2
+Content-Type: application/json
+Authorization: Bearer {{idToken}}
+
+{
+    "scriptId": "V6YdOJTlPk2kqeNQ6ACe"
+}
+
+### Test Generate Script V2 without Auth
+POST {{functionUrl}}/generateSalesScriptV2
+Content-Type: application/json
+
+{
+    "scriptId": "7jNSJYZjNOG9nDZsREHE"
+}
+
+### Get User Data (Verify token is working)
+POST {{baseUrl}}/accounts:lookup?key={{apiKey}}
+Content-Type: application/json
+
+{
+    "idToken": "{{idToken}}"
+}
+
+### Refresh Token (Use this if token expires)
+POST https://securetoken.googleapis.com/v1/token?key={{apiKey}}
+Content-Type: application/json
+
+{
+    "grant_type": "refresh_token",
+    "refresh_token": "{{signIn.response.body.refreshToken}}"
+}
+
+### Change Password
+POST {{baseUrl}}/accounts:update?key={{apiKey}}
+Content-Type: application/json
+
+{
+    "idToken": "{{idToken}}",
+    "password": "newpassword123",
+    "returnSecureToken": true
+}
+
+### Send Password Reset Email
+POST {{baseUrl}}/accounts:sendOobCode?key={{apiKey}}
+Content-Type: application/json
+
+{
+    "requestType": "PASSWORD_RESET",
+    "email": "test@example.com"
+}
+
+### Delete Account
+POST {{baseUrl}}/accounts:delete?key={{apiKey}}
+Content-Type: application/json
+
+{
+    "idToken": "{{idToken}}"
+}
+
+### Import User Authentication
+POST https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key={{apiKey}}
+Content-Type: application/json
+
+{
+  "email": "{{$dotenv IMPORT_USER_EMAIL}}",
+  "password": "{{$dotenv IMPORT_USER_PASSWORD}}",
+  "returnSecureToken": true
+}
+
+### Create a Test User
+POST {{baseUrl}}/accounts:signUp?key={{apiKey}}
+Content-Type: application/json
+
+{
+  "email": "testuser-{{$timestamp}}-{{$randomString}}@example.com",
+  "password": "TestPassword123!",
+  "returnSecureToken": true
+}
+
+### Sign In Test User
+POST {{baseUrl}}/accounts:signInWithPassword?key={{apiKey}}
+Content-Type: application/json
+
+{
+  "email": "testuser-{{$timestamp}}-{{$randomString}}@example.com",
+  "password": "TestPassword123!",
+  "returnSecureToken": true
+}
+
+### Firestore Read Test (Requires Authentication)
+GET https://firestore.googleapis.com/v1/projects/{{projectId}}/databases/(default)/documents/users
+Authorization: Bearer {{$response.body.idToken}}
+
+### Firestore Write Test (Requires Authentication)
+POST https://firestore.googleapis.com/v1/projects/{{projectId}}/databases/(default)/documents/test_collection
+Content-Type: application/json
+Authorization: Bearer {{$response.body.idToken}}
+
+{
+  "fields": {
+    "test_field": {
+      "stringValue": "Test data created at {{$timestamp}}"
+    }
+  }
+}
